@@ -1,0 +1,323 @@
+.inCar-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 10px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.inCar-left {
+  width: 100%;
+  order: 2;
+}
+
+.inCar-stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 255, 0, 0.02),
+    rgba(3, 232, 3, 0.25)
+  );
+  padding: 12px 16px;
+  border-radius: 10px;
+  min-width: 150px;
+  flex: 1;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-icon {
+  width: 80px;
+}
+
+.stat-icon > img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.stat-details .muted {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.stat-details .big {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.inCar-right {
+  flex: 1;
+  order: 1;
+}
+
+.inCar-attacks {
+  display: block;
+}
+
+.inCar-per-model {
+  width: 100%;
+  padding-inline: 10px;
+  padding-block: 10px;
+  height: 300px;
+  margin-bottom: 25px;
+}
+
+.inCar-per-model > h4 {
+  margin-bottom: 10px;
+}
+
+.inCar-attacks-origins {
+  width: 100%;
+  padding-inline: 10px;
+  padding-block: 10px;
+  height: 200px;
+}
+
+.inCar-attacks-origins h4 {
+  margin-bottom: 10px;
+}
+
+.inCar-attacks-origins table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.inCar-attacks-origins th,
+.inCar-attacks-origins td {
+  padding: 4px 6px;
+  text-align: left;
+  width: 25%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inCar-attacks-origins th {
+  color: var(--green-accent);
+  border-bottom: 1px solid #555;
+}
+
+.inCar-attacks-origins td {
+  white-space: nowrap;
+}
+
+.inCar-attacks-origins tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.inCar-right-header {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 24px;
+  padding-top: 0;
+}
+
+.inCar-vehicle-type {
+  width: 70%;
+}
+
+.inCar-vehicle-type > p,
+.inCar-threat-level > p {
+  margin-bottom: 3px;
+}
+
+.inCar-threat-level {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vehicle-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  font-weight: 700;
+  color: rgb(0, 53, 53);
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(0, 209, 255, 0.06);
+  width: 100px;
+  text-align: center;
+}
+
+.inCar-right-body {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.car-image {
+  object-fit: cover;
+  object-position: -150px;
+}
+
+.vehicle-attack-components {
+  position: absolute;
+  top: 50px;
+  left: 200px;
+}
+
+.v-component {
+  display: flex;
+  gap: 15px;
+  padding-block: 20px;
+  padding-inline: 15px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--accent);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 205, 255, 0.2)
+  );
+}
+
+.v-component-name,
+.v-component-attacks {
+  flex: 1;
+  min-width: 70px;
+}
+
+.v-component-name {
+  color: var(--accent);
+}
+
+.v-component-attacks {
+  font-size: 20px;
+}
+
+/*TRAFFIC CHART*/
+
+.inCar-traffic {
+  width: "100%";
+  height: 300px;
+  padding-inline: 10px;
+  padding-block: 10px;
+  margin-bottom: 80px;
+}
+
+.inCar-traffic-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.traffic-subtitle {
+  font-size: 13px;
+  color: var(--gray-accent);
+}
+
+.legend-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot-allowed {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.dot-anomalous {
+  background: linear-gradient(90deg, #ffcc33, #ff9933);
+}
+
+.dot-blocked {
+  background: linear-gradient(90deg, #ff6b6b, #ff3b3b);
+}
+
+.fleet-type-selector {
+  background: var(--clr-main-2);
+  color: var(--clr-text-2);
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 6px 20px;
+  width: 100%;
+  font-size: 14px;
+  appearance: none; /* ẩn arrow mặc định */
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.fleet-type-selector:hover {
+  border-color: #555;
+  background: #222;
+}
+
+.fleet-type-selector:focus {
+  border-color: var(--clr-green-1);
+  box-shadow: 0 0 6px rgba(0, 170, 255, 0.6);
+}
+
+/* xs */
+@media (min-width: 475px) {
+  .inCar-left {
+    order: 1;
+  }
+
+  .inCar-right {
+    order: 2;
+  }
+}
+
+/* sm */
+@media (min-width: 640px) {
+}
+
+/* md */
+@media (min-width: 768px) {
+  .inCar-container {
+    flex-wrap: nowrap;
+  }
+
+  .inCar-left {
+    width: 70%;
+    order: 2;
+  }
+}
+
+/* lg */
+@media (min-width: 1024px) {
+  .inCar-attacks {
+    display: flex;
+  }
+
+  .inCar-per-model {
+    width: 50%;
+  }
+
+  .inCar-attacks-origins {
+    width: 50%;
+  }
+}
+
+/* xl */
+@media (min-width: 1280px) {
+}
+
+/* 2xl */
+@media (min-width: 1536px) {
+}

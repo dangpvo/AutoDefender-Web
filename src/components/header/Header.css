@@ -1,0 +1,82 @@
+header {
+  padding-inline: 8px;
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline: auto;
+  padding: 0px 10px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--clr-lighter-green);
+}
+
+.header-left .header__logo {
+  height: 60px;
+  display: inline-block;
+}
+
+.header-left .header__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-right select {
+  background: #1a1a1a;
+  color: #f1f1f1;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 6px 20px;
+  font-size: 14px;
+  appearance: none; /* ẩn arrow mặc định */
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.header-right select:hover {
+  border-color: #555;
+  background: #222;
+}
+
+.header-right select:focus {
+  border-color: var(--clr-green-1);
+  box-shadow: 0 0 6px rgba(0, 170, 255, 0.6);
+}
+
+.logout-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #e74c3c; /* đỏ logout */
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}

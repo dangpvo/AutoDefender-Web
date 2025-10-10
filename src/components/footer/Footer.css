@@ -1,0 +1,6 @@
+.legal {
+  padding: 15px;
+  color: var(--clr-lighter-green);
+  border-top: 1px solid var(--clr-dark-01);
+  text-align: center;
+}
