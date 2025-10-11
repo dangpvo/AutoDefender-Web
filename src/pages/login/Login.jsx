@@ -8,6 +8,7 @@ const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,13 +21,37 @@ const Login = () => {
       if (error) {
         alert(error.message);
       } else {
-        localStorage.setItem("verrpv-token", data.session.access_token);
+        localStorage.setItem("token", data.session.access_token);
         navigate("/");
       }
     } catch (error) {
       setLoading(false);
       console.error(error);
       alert("Invalid login credentials!");
+    }
+  };
+
+  const handleDemoMode = async () => {
+    try {
+      setDemoLoading(true);
+      const demo = {
+        email: import.meta.env.VITE_DEMO_EMAIL,
+        password: import.meta.env.VITE_DEMO_PASSWORD,
+      };
+      const { data, error } = await supabase.auth.signInWithPassword(demo);
+
+      setDemoLoading(false);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        localStorage.setItem("token", data.session.access_token);
+        navigate("/");
+      }
+    } catch (error) {
+      setDemoLoading(false);
+      console.error(error);
+      alert("Oop! Something went wrong. Please try again later.");
     }
   };
 
@@ -62,11 +87,11 @@ const Login = () => {
 
           <div className="login-form-footer">
             <button
-              onClick={() => navigate("/forgot-password")}
+              onClick={() => handleDemoMode()}
               type="button"
               className="forgot-password"
             >
-              Forgot password
+              {demoLoading ? "Try Demo..." : "Try Demo"}
             </button>
             <button type="submit" className="login-button">
               {loading ? "Login..." : "Login"}

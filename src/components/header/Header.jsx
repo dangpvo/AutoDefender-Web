@@ -28,7 +28,7 @@ const Header = () => {
 
   const handleLogout = () => {
     supabase.auth.signOut();
-    localStorage.removeItem("verrpv-token");
+    localStorage.removeItem("token");
     navigate("/login");
   };
 
